@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: LoadBalancer   # em cluster de nuvem, cria LB. Em local, veja instruções abaixo.
+  selector:
+    app: nginx
+  ports:
+  - protocol: TCP
+    port: 8080       # porta do Service (externa)
+    targetPort: 80   # porta do container
